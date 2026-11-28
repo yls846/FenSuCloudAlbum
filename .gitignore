@@ -1,0 +1,10 @@
+build/
+build-*/
+.vscode/
+.idea/
+*.user
+CMakeLists.txt.user
+qtcsettings.cmake
+compile_commands.json
+*.apk
+*.aab
