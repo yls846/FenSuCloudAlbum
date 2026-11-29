@@ -1,0 +1,62 @@
+2026-11-29 11:51:03,640 - aqt.helper - DEBUG - helper 516313927712 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_672/Updates.xml.sha256
+2026-11-29 11:51:29,347 - aqt.helper - DEBUG - helper 506376757280 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_653/Updates.xml.sha256
+2026-11-29 11:51:33,098 - aqt.main - ERROR - installer 506376757280 No modules available for this request.
+==============================Suggested follow-up:==============================
+* Please use 'aqt list-qt linux desktop' to show versions of Qt available.
+* Please use 'aqt list-qt linux desktop --arch <QT_VERSION>' to list valid architectures.
+2026-11-29 11:51:34,496 - aqt.helper - DEBUG - helper 502831198240 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_683/qt6_683/Updates.xml.sha256
+2026-11-29 11:51:37,925 - aqt.helper - DEBUG - helper 502831198240 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/extensions/qtpdf/683/x86_64/Updates.xml.sha256
+2026-11-29 11:51:41,326 - aqt.helper - DEBUG - helper 502831198240 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/extensions/qtwebengine/683/x86_64/Updates.xml.sha256
+2026-11-29 11:51:47,972 - aqt.helper - DEBUG - helper 518485803040 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_683/qt6_683/Updates.xml.sha256
+2026-11-29 11:51:53,425 - aqt.helper - DEBUG - helper 518485803040 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/extensions/qtpdf/683/x86_64/Updates.xml.sha256
+2026-11-29 11:51:58,651 - aqt.helper - DEBUG - helper 518485803040 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/extensions/qtwebengine/683/x86_64/Updates.xml.sha256
+2026-11-29 11:52:31,579 - aqt.helper - DEBUG - helper 541158314016 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_672/Updates.xml.sha256
+2026-11-29 11:52:41,651 - aqt.helper - DEBUG - helper 518813892640 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/desktop/qt6_683/qt6_683/Updates.xml.sha256
+2026-11-29 11:54:13,392 - aqt.helper - DEBUG - helper 507102801952 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:16,313 - aqt.helper - DEBUG - helper 507102801952 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:18,205 - aqt.helper - DEBUG - helper 507102801952 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:19,536 - aqt.helper - DEBUG - helper 507102801952 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:22,408 - aqt.helper - DEBUG - helper 507102801952 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:24,406 - aqt.main - ERROR - installer 507102801952 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+==============================Suggested follow-up:==============================
+* Check your internet connection
+* Consider modifying `requests.max_retries_to_retrieve_hash` in settings.ini
+* Consider modifying `mirrors.trusted_mirrors` in settings.ini (see https://aqtinstall.readthedocs.io/en/stable/configuration.html#configuration)
+* Please use 'aqt list-qt linux android' to show versions of Qt available.
+* Please use 'aqt list-qt linux android --arch <QT_VERSION>' to list valid architectures.
+2026-11-29 11:54:29,526 - aqt.helper - DEBUG - helper 504024031264 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:31,085 - aqt.helper - DEBUG - helper 504024031264 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:36,313 - aqt.helper - DEBUG - helper 504024031264 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:38,712 - aqt.helper - DEBUG - helper 504024031264 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:40,849 - aqt.helper - DEBUG - helper 504024031264 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:45,942 - aqt.main - ERROR - installer 504024031264 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+==============================Suggested follow-up:==============================
+* Check your internet connection
+* Consider modifying `requests.max_retries_to_retrieve_hash` in settings.ini
+* Consider modifying `mirrors.trusted_mirrors` in settings.ini (see https://aqtinstall.readthedocs.io/en/stable/configuration.html#configuration)
+* Please use 'aqt list-qt linux android' to show versions of Qt available.
+* Please use 'aqt list-qt linux android --arch <QT_VERSION>' to show architectures available.
+2026-11-29 11:54:55,073 - aqt.helper - DEBUG - helper 504502759456 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:57,415 - aqt.helper - DEBUG - helper 504502759456 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:54:59,428 - aqt.helper - DEBUG - helper 504502759456 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:00,547 - aqt.helper - DEBUG - helper 504502759456 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:03,044 - aqt.helper - DEBUG - helper 504502759456 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:05,773 - aqt.main - ERROR - installer 504502759456 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+==============================Suggested follow-up:==============================
+* Check your internet connection
+* Consider modifying `requests.max_retries_to_retrieve_hash` in settings.ini
+* Consider modifying `mirrors.trusted_mirrors` in settings.ini (see https://aqtinstall.readthedocs.io/en/stable/configuration.html#configuration)
+* Please use 'aqt list-qt linux android' to show versions of Qt available.
+* Please use 'aqt list-qt linux android --arch <QT_VERSION>' to list valid architectures.
+2026-11-29 11:55:09,359 - aqt.helper - DEBUG - helper 494292115488 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:11,826 - aqt.helper - DEBUG - helper 494292115488 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:14,106 - aqt.helper - DEBUG - helper 494292115488 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:16,770 - aqt.helper - DEBUG - helper 494292115488 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:18,169 - aqt.helper - DEBUG - helper 494292115488 Attempt to download checksum at https://download.qt.io/online/qtsdkrepository/linux_x64/android/qt6_672_arm64_v8a/Updates.xml.sha256
+2026-11-29 11:55:19,601 - aqt.main - ERROR - installer 494292115488 Failed to download checksum for the file 'Updates.xml' from mirrors '['https://download.qt.io']
+==============================Suggested follow-up:==============================
+* Check your internet connection
+* Consider modifying `requests.max_retries_to_retrieve_hash` in settings.ini
+* Consider modifying `mirrors.trusted_mirrors` in settings.ini (see https://aqtinstall.readthedocs.io/en/stable/configuration.html#configuration)
+* Please use 'aqt list-qt linux android' to show versions of Qt available.
+* Please use 'aqt list-qt linux android --arch <QT_VERSION>' to show architectures available.

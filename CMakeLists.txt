@@ -106,6 +106,9 @@ endif()
 enable_testing()
 add_subdirectory(tests)
 
-install(TARGETS FenSuAlbumApp
-    RUNTIME DESTINATION bin
-)
+# Android 部署由 apk 目标处理，不需要 install；桌面平台保留
+if(NOT ANDROID)
+    install(TARGETS FenSuAlbumApp
+        RUNTIME DESTINATION bin
+    )
+endif()
