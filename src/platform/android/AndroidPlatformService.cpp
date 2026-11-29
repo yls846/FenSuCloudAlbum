@@ -1,52 +1,81 @@
 #include "AndroidPlatformService.h"
 
 #include <QJniObject>
+#include <QJniEnvironment>
 #include <QCoreApplication>
-#include <QStandardPaths>
 #include <QDebug>
 
-// 通过 JNI 调用 com.fensu.album.PlatformBridge（Kotlin/Java 层）
-QString AndroidPlatformService::jniCall(const QString &method, const QString &arg1,
-                                        const QString &arg2) const
+// 通过 JNI 调用 com.fensu.album.PlatformBridge（Java 平台层）
+
+static QJniObject bridge()
 {
-    QJniObject bridge(QStringLiteral("com/fensu/album/PlatformBridge"),
-                      QStringLiteral("(Landroid/content/Context;)V"),
+    return QJniObject("com/fensu/album/PlatformBridge",
+                      "(Landroid/content/Context;)V",
                       QNativeInterface::QAndroidApplication::context());
-    if (!bridge.isValid()) {
+}
+
+// 单 String 参数、无返回值
+static void jniVoid1(const char *method, const QString &arg1)
+{
+    const QJniObject b = bridge();
+    if (!b.isValid())
+        return;
+    b.callMethod<void>(method,
+                       "(Ljava/lang/String;)V",
+                       QJniObject::fromString(arg1).object<jstring>());
+}
+
+// 无参数、无返回值
+static void jniVoid0(const char *method)
+{
+    const QJniObject b = bridge();
+    if (!b.isValid())
+        return;
+    b.callMethod<void>(method, "()V");
+}
+
+// 双 String 参数、无返回值
+static void jniVoid2(const char *method, const QString &arg1, const QString &arg2)
+{
+    const QJniObject b = bridge();
+    if (!b.isValid())
+        return;
+    b.callMethod<void>(method,
+                       "(Ljava/lang/String;Ljava/lang/String;)V",
+                       QJniObject::fromString(arg1).object<jstring>(),
+                       QJniObject::fromString(arg2).object<jstring>());
+}
+
+static QString jniLoadSecret(const QString &key)
+{
+    const QJniObject b = bridge();
+    if (!b.isValid()) {
         qWarning() << "PlatformBridge unavailable";
         return {};
     }
-    if (method == QLatin1String("loadSecret")) {
-        QJniObject result = bridge.callObjectMethod(
-            "loadSecret", "(Ljava/lang/String;)[B",
-            QJniObject::fromString(arg1).object<jstring>());
-        if (result.isValid()) {
-            jbyteArray arr = result.object<jbyteArray>();
-            QJniEnvironment env;
-            const int len = env->GetArrayLength(arr);
-            QByteArray bytes(len, Qt::Uninitialized);
-            env->GetByteArrayRegion(arr, 0, len, reinterpret_cast<jbyte *>(bytes.data()));
-            return QString::fromLatin1(bytes.toBase64());
-        }
+    const QJniObject result = b.callObjectMethod(
+        "loadSecret",
+        "(Ljava/lang/String;)[B",
+        QJniObject::fromString(key).object<jstring>());
+    if (!result.isValid())
         return {};
-    }
-    bridge.callMethod<void>(method.toUtf8().constData(),
-                            "(Ljava/lang/String;Ljava/lang/String;)V",
-                            QJniObject::fromString(arg1).object<jstring>(),
-                            QJniObject::fromString(arg2).object<jstring>());
-    return {};
+    const jbyteArray arr = result.object<jbyteArray>();
+    QJniEnvironment env;
+    const int len = env->GetArrayLength(arr);
+    QByteArray bytes(len, Qt::Uninitialized);
+    env->GetByteArrayRegion(arr, 0, len, reinterpret_cast<jbyte *>(bytes.data()));
+    return QString::fromLatin1(bytes.toBase64());
 }
 
 bool AndroidPlatformService::saveSecret(const QString &key, const QByteArray &value)
 {
-    jniCall(QStringLiteral("saveSecret"), key,
-            QString::fromLatin1(value.toBase64()));
+    jniVoid2("saveSecret", key, QString::fromLatin1(value.toBase64()));
     return true;   // 平台层异常会在 Java 侧记录
 }
 
 QByteArray AndroidPlatformService::loadSecret(const QString &key)
 {
-    const QString b64 = jniCall(QStringLiteral("loadSecret"), key);
+    const QString b64 = jniLoadSecret(key);
     if (b64.isEmpty())
         return {};
     return QByteArray::fromBase64(b64.toLatin1());
@@ -54,7 +83,7 @@ QByteArray AndroidPlatformService::loadSecret(const QString &key)
 
 bool AndroidPlatformService::deleteSecret(const QString &key)
 {
-    jniCall(QStringLiteral("deleteSecret"), key);
+    jniVoid1("deleteSecret", key);
     return true;
 }
 
@@ -75,21 +104,21 @@ QString AndroidPlatformService::screenshotsDirectory()
 
 void AndroidPlatformService::shareFile(const QString &path)
 {
-    jniCall(QStringLiteral("shareFile"), path);
+    jniVoid1("shareFile", path);
 }
 
 void AndroidPlatformService::openInGallery(const QString &path)
 {
-    jniCall(QStringLiteral("openInGallery"), path);
+    jniVoid1("openInGallery", path);
 }
 
 void AndroidPlatformService::notify(const QString &title, const QString &message)
 {
-    jniCall(QStringLiteral("notify"), title, message);
+    jniVoid2("notify", title, message);
 }
 
 bool AndroidPlatformService::scheduleBackupJob()
 {
-    jniCall(QStringLiteral("scheduleBackupJob"));
+    jniVoid0("scheduleBackupJob");
     return true;
 }

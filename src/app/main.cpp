@@ -10,6 +10,8 @@
 
 #ifdef Q_OS_ANDROID
 #include "android/AndroidPlatformService.h"
+#elif defined(Q_OS_WIN)
+#include "windows/WindowsPlatformService.h"
 #else
 #include "linux/LinuxPlatformService.h"
 #endif
@@ -25,6 +27,8 @@ int main(int argc, char *argv[])
     // 平台服务
 #ifdef Q_OS_ANDROID
     AndroidPlatformService platform;
+#elif defined(Q_OS_WIN)
+    WindowsPlatformService platform;
 #else
     LinuxPlatformService platform;
 #endif
