@@ -103,8 +103,11 @@ if(ANDROID)
     )
 endif()
 
-enable_testing()
-add_subdirectory(tests)
+# Android 平台不构建测试 APK（测试需真机运行，桌面 CI 已覆盖）
+if(NOT ANDROID)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
 
 # Android 部署由 apk 目标处理，不需要 install；桌面平台保留
 if(NOT ANDROID)
