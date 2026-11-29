@@ -23,9 +23,10 @@ dependencies {
 }
 
 android {
-    // 变量来自 androiddeployqt 生成的 gradle.properties
-    compileSdkVersion androidCompileSdkVersion.toInteger()
-    buildToolsVersion androidBuildToolsVersion
+    // 写死 SDK 34：androiddeployqt 在部分环境会把损坏的 android-36-ext19 写入
+    // gradle.properties，导致 .toInteger() 崩溃
+    compileSdkVersion 34
+    buildToolsVersion "34.0.0"
 
     namespace "com.fensu.album"
 
@@ -41,8 +42,8 @@ android {
     }
 
     defaultConfig {
-        minSdkVersion androidMinSdkVersion.toInteger()
-        targetSdkVersion androidTargetSdkVersion.toInteger()
+        minSdkVersion 23
+        targetSdkVersion 34
     }
 
     lintOptions {
