@@ -4,7 +4,8 @@ buildscript {
         mavenCentral()
     }
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.2.0'
+        // AGP 8.0.x：Qt 6.7.2 模板使用 enableUncompressedNativeLibs 属性（8.1 起已移除）
+        classpath 'com.android.tools.build:gradle:8.0.2'
     }
 }
 
