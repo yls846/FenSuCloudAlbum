@@ -8,3 +8,4 @@ qtcsettings.cmake
 compile_commands.json
 *.apk
 *.aab
+android/test.keystore

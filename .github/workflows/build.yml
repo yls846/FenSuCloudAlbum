@@ -59,6 +59,14 @@ jobs:
           arch: 'android_arm64_v8a'
           modules: 'qtmultimedia'
           cache: true
+      - name: Generate test keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore android/test.keystore \
+            -alias fensu \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass fenSuTest123 -keypass fenSuTest123 \
+            -dname "CN=FenSu Test, OU=Dev, O=FenSu, C=CN"
       - name: Configure
         run: |
           cmake -S . -B build-android -G Ninja \
@@ -71,9 +79,19 @@ jobs:
             -DANDROID_PLATFORM=android-34
       - name: Build APK
         run: cmake --build build-android --target apk
+      - name: Sign APK with test key
+        run: |
+          $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner sign \
+            --ks android/test.keystore \
+            --ks-pass pass:fenSuTest123 \
+            --key-pass pass:fenSuTest123 \
+            --ks-key-alias fensu \
+            --out build-android/android-build/FenSuAlbumApp-signed.apk \
+            build-android/android-build/FenSuAlbumApp.apk
+          $ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner verify build-android/android-build/FenSuAlbumApp-signed.apk
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: FenSuCloudAlbum-apk
-          path: build-android/android-build/FenSuAlbumApp.apk
+          path: build-android/android-build/FenSuAlbumApp-signed.apk
           retention-days: 30
