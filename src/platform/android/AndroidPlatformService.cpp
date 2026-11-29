@@ -9,9 +9,10 @@
 
 static QJniObject bridge()
 {
+    // Qt 6.7: context() 返回 QtJniTypes::Context 包装，需 .object() 取 jobject
     return QJniObject("com/fensu/album/PlatformBridge",
                       "(Landroid/content/Context;)V",
-                      QNativeInterface::QAndroidApplication::context());
+                      QNativeInterface::QAndroidApplication::context().object());
 }
 
 // 单 String 参数、无返回值
