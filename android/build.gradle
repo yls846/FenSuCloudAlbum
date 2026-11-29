@@ -6,7 +6,6 @@ buildscript {
     dependencies {
         // AGP 8.0.x：Qt 6.7.2 模板使用 enableUncompressedNativeLibs 属性（8.1 起已移除）
         classpath 'com.android.tools.build:gradle:8.0.2'
-        classpath 'org.qtproject:qt-gradle-plugin:1.+'
     }
 }
 
@@ -16,7 +15,6 @@ repositories {
 }
 
 apply plugin: 'com.android.application'
-apply plugin: 'org.qtproject.qt.gradleplugin'
 
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar', '*.aar'])
@@ -25,7 +23,7 @@ dependencies {
 }
 
 android {
-    // 以下变量来自 gradle.properties（androiddeployqt 写入）
+    // 变量来自 androiddeployqt 生成的 gradle.properties
     compileSdkVersion androidCompileSdkVersion.toInteger()
     buildToolsVersion androidBuildToolsVersion
 
@@ -34,19 +32,17 @@ android {
     sourceSets {
         main {
             manifest.srcFile 'AndroidManifest.xml'
-            java.srcDirs = [qtProjectDir + '/src', 'src', 'java']
-            aidl.srcDirs = [qtProjectDir + '/src', 'src', 'aidl']
-            res.srcDirs = [qtProjectDir + '/res', 'res']
-            resources.srcDirs = ['resources']
-            renderscript.srcDirs = ['src']
+            java.srcDirs = ['src', 'java']
+            aidl.srcDirs = ['src', 'aidl']
+            res.srcDirs = ['res']
             assets.srcDirs = ['assets']
             jniLibs.srcDirs = ['libs']
         }
     }
 
     defaultConfig {
-        minSdkVersion qtMinSdkVersion
-        targetSdkVersion qtTargetSdkVersion
+        minSdkVersion androidMinSdkVersion.toInteger()
+        targetSdkVersion androidTargetSdkVersion.toInteger()
     }
 
     lintOptions {
